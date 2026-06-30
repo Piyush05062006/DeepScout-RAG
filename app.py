@@ -2,12 +2,12 @@ import streamlit as st
 from agents import run_research_pipeline, run_critic_review
 
 st.set_page_config(
-    page_title="Multi-Agent Research Team",
+    page_title="DeepScout RAG",
     page_icon="🧠",
     layout="centered",
 )
 
-st.title("🧠 Multi-Agent Deep Research Team")
+st.title("🧠 DeepScout RAG")
 st.caption("Search Agent → Reader Agent → Writer Agent → Critic Agent")
 
 # Keep results in session_state so they survive reruns (e.g. when you scroll
