@@ -47,12 +47,16 @@ def run_research_pipeline(user_topic: str)->str:
     reader_agent = build_reader_agent()
     print(f" Deploying Search Agent for: '{user_topic}'...")
 
-    search_result = search_agent.invoke({"messages": [("user", f"Find links about: {user_topic}")]})
+    search_result = search_agent.invoke({
+        "messages": [{"role": "user", "content": f"Find 3 distinct high-quality article URLs about: {user_topic}"}]
+    })
     found_links = search_result["messages"][-1].content
     
     print(" Deploying Reader Agent to scrape target data...")
     # Run Agent 2 to scrape all the text from those links
-    reader_result = reader_agent.invoke({"messages": [("user", f"Scrape these links:\n{found_links}")]})
+    reader_result = reader_agent.invoke({
+        "messages": [{"role": "user", "content": f"Scrape these links:\n{found_links}"}]
+    })
     raw_scraped_data = reader_result["messages"][-1].content
     
     #chunk the text data
