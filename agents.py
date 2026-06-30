@@ -4,16 +4,17 @@ from langchain_groq import ChatGroq
 from langchain_core.output_parsers import StrOutputParser                 
 from tools import web_search,scrape_url
 from langchain.agents import create_agent
-from langchain_ollama import OllamaEmbeddings 
+from langchain_community.embeddings import FastEmbedEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter 
 from langchain_classic.chains.combine_documents import create_stuff_documents_chain
 from langchain_classic.chains import create_retrieval_chain             
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_community.vectorstores import FAISS
+import streamlit as st
 
 load_dotenv()
 
-groq_api_key = os.environ.get('GROQ_API_KEY')
+groq_api_key = os.environ.get("GROQ_API_KEY") or st.secrets.get("GROQ_API_KEY")
 llm=ChatGroq(groq_api_key=groq_api_key,model="llama-3.1-8b-instant")
 
 
@@ -64,7 +65,7 @@ def run_research_pipeline(user_topic: str)->str:
     docs=text_splitter.create_documents(
         texts=[raw_scraped_data],metadatas=[{"source":"Agent Intelligence Web scrape"}]
     )
-    embeddings=OllamaEmbeddings(model="nomic-embed-text")
+    embeddings = FastEmbedEmbeddings(model_name="BAAI/bge-small-en-v1.5")
     vector_store = FAISS.from_documents(docs, embeddings)
 
     #prompt for extracting the final report

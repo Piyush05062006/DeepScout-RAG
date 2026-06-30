@@ -11,3 +11,7 @@ requests>=2.31.0
 
 # Environment & Utility
 python-dotenv>=1.0.0
+
+fastembed>=0.3.0
+faiss-cpu>=1.8.0
+streamlit>=1.37.0

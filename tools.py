@@ -5,9 +5,11 @@ from tavily import TavilyClient
 from langchain_core.tools import tool
 from langchain_core.messages import ToolMessage  
 from dotenv import load_dotenv
+import streamlit as st
 
 load_dotenv()
-tavily = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
+tavily_api_key = os.environ.get("TAVILY_API_KEY") or st.secrets.get("TAVILY_API_KEY")
+tavily = TavilyClient(api_key=tavily_api_key)
 
 @tool
 def web_search(query: str, tool_call_id: str) -> ToolMessage:
